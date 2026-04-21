@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NZ Consultoria</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-primary: #1a2b4a;
+      --color-accent: #c9a84c;
+      --color-light: #f5f5f0;
+      --color-text: #2c2c2c;
+      --color-muted: #6b7280;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: var(--color-text);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 2.5rem;
+    }
+
+    header img {
+      height: 56px;
+      width: auto;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--color-accent); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--color-primary) 60%, #2d4a7a);
+      color: #fff;
+      text-align: center;
+      padding: 6rem 1.5rem 5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 span { color: var(--color-accent); }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 600px;
+      margin: 0 auto 2.2rem;
+      color: #d1d9e6;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--color-accent);
+      color: var(--color-primary);
+      font-weight: 700;
+      padding: 0.85rem 2.2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.88; }
+
+    /* SERVICES */
+    .section {
+      padding: 5rem 1.5rem;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--color-muted);
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--color-light);
+      border-radius: 8px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-top: 4px solid var(--color-accent);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+
+    .card-icon {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      color: var(--color-primary);
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p { color: var(--color-muted); font-size: 0.95rem; }
+
+    /* ABOUT */
+    .about { background: var(--color-light); }
+
+    .about .section-inner {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text { flex: 1; }
+    .about-text h2 {
+      font-size: 1.9rem;
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+    }
+    .about-text p { color: var(--color-muted); margin-bottom: 0.75rem; }
+
+    .about-img {
+      flex: 0 0 260px;
+      text-align: center;
+    }
+
+    .about-img img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .contact-item {
+      background: var(--color-light);
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .contact-item .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .contact-item h4 { color: var(--color-primary); margin-bottom: 0.3rem; }
+    .contact-item a {
+      color: var(--color-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .contact-item a:hover { color: var(--color-accent); }
+
+    /* FOOTER */
+    footer {
+      background: var(--color-primary);
+      color: #adb8c9;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.88rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      header { padding: 0.75rem 1.25rem; }
+      nav a { margin-left: 1rem; font-size: 0.85rem; }
+      .about .section-inner { flex-direction: column; }
+      .about-img { order: -1; flex: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="LOGO_NZ_2026.png" alt="NZ Consultoria" />
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Soluciones estratégicas<br>para tu <span>crecimiento</span></h1>
+    <p>Asesoramiento profesional en gestión, administración y desarrollo organizacional para empresas y emprendimientos.</p>
+    <a href="#contacto" class="btn">Hablar con un consultor</a>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="servicios">
+    <div class="section-inner">
+      <h2 class="section-title">Nuestros Servicios</h2>
+      <p class="section-subtitle">Acompañamos cada etapa de tu negocio con soluciones a medida.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <h3>Consultoría Estratégica</h3>
+          <p>Diagnóstico, planificación y definición de objetivos para potenciar el rendimiento de tu empresa.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💼</div>
+          <h3>Gestión Administrativa</h3>
+          <p>Organización de procesos internos, optimización de recursos y mejora continua operativa.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📈</div>
+          <h3>Desarrollo de Negocios</h3>
+          <p>Identificación de oportunidades, análisis de mercado y estrategias de expansión.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤝</div>
+          <h3>Acompañamiento PyME</h3>
+          <p>Soporte integral para pequeñas y medianas empresas en su etapa de consolidación y crecimiento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="nosotros">
+    <div class="section-inner">
+      <div class="about-text">
+        <h2>¿Quiénes somos?</h2>
+        <p>NZ Consultoria es un estudio de consultoría comprometido con el desarrollo de organizaciones que buscan crecer de manera sólida y sostenible.</p>
+        <p>Trabajamos de forma personalizada, entendiendo la realidad de cada cliente para ofrecer soluciones concretas, prácticas y orientadas a resultados.</p>
+        <p>Con experiencia en el sector privado y organizaciones de la economía social, brindamos herramientas que marcan la diferencia.</p>
+      </div>
+      <div class="about-img">
+        <img src="LOGO_NZ_2026.png" alt="NZ Consultoria" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contacto">
+    <div class="section-inner">
+      <h2 class="section-title">Contacto</h2>
+      <p class="section-subtitle">Estamos para ayudarte. Escribinos o comunicate por cualquiera de estos medios.</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="icon">📧</div>
+          <h4>Email</h4>
+          <a href="mailto:info@nzconsultoria.com">info@nzconsultoria.com</a>
+        </div>
+        <div class="contact-item">
+          <div class="icon">📱</div>
+          <h4>WhatsApp</h4>
+          <a href="https://wa.me/549XXXXXXXXXX" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+        </div>
+        <div class="contact-item">
+          <div class="icon">📍</div>
+          <h4>Ubicación</h4>
+          <a href="#">Argentina</a>
+        </div>
+        <div class="contact-item">
+          <div class="icon">🔗</div>
+          <h4>Instagram</h4>
+          <a href="https://instagram.com/nzconsultoria" target="_blank" rel="noopener">@nzconsultoria</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 NZ Consultoria. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>
